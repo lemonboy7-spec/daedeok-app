@@ -1,5 +1,5 @@
-const CACHE = 'daedeok-settlement-v1.6.60-b11281529';
-const ASSETS = ["./", "./index.html", "./styles.css", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./js/c/BrokerSeed-FBCJJJZM.js", "./js/c/Changelog-E4KNMUAH.js", "./js/c/Map-LBWOXGDM.js", "./js/c/boot-ZWHJ6CY5.js", "./js/c/chunk-35CWP4NU.js", "./js/c/chunk-AQK33HZ2.js", "./js/c/chunk-WF7JOOR6.js", "./js/c/chunk-WGSFSCDS.js", "./js/c/gifenc-7LOQE3CB.js", "./js/c/html2canvas-XK4SJWUG.js", "./js/main.js"];
+const CACHE = 'daedeok-settlement-v1.6.62-b11290021';
+const ASSETS = ["./", "./index.html", "./styles.css", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./js/c/BrokerSeed-FBCJJJZM.js", "./js/c/Changelog-43NJVOMN.js", "./js/c/Map-JCVSIUCD.js", "./js/c/boot-7NUXLQJO.js", "./js/c/chunk-3UEDUJHX.js", "./js/c/chunk-AQK33HZ2.js", "./js/c/chunk-RQKURNNR.js", "./js/c/chunk-WGSFSCDS.js", "./js/c/gifenc-7LOQE3CB.js", "./js/c/html2canvas-XK4SJWUG.js", "./js/main.js"];
 self.addEventListener('install', (e) => {
   // v7.90 새 버전 파일은 브라우저 캐시를 건너뛰고 꼭 새로 받음
   // v1.0.1 이름에 지문(-ABCD1234)이 붙은 조각은 내용이 같으면 이름도 같음 → 예전 상자에 있으면 다시 받지 않고 옮겨 담음 (업데이트가 빨라짐)
