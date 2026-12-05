@@ -1,5 +1,5 @@
-const CACHE = 'daedeok-settlement-v1.6.68-b12010610';
-const ASSETS = ["./", "./index.html", "./styles.css", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./js/c/BrokerSeed-FBCJJJZM.js", "./js/c/Changelog-EPJ7TNZA.js", "./js/c/Map-VL32GMX7.js", "./js/c/boot-IACQ4BS6.js", "./js/c/chunk-4A4RMDY5.js", "./js/c/chunk-AQK33HZ2.js", "./js/c/chunk-IHV7LI36.js", "./js/c/chunk-WGSFSCDS.js", "./js/c/gifenc-7LOQE3CB.js", "./js/c/html2canvas-XK4SJWUG.js", "./js/main.js"];
+const CACHE = 'daedeok-settlement-v1.6.72-b12050509';
+const ASSETS = ["./", "./index.html", "./styles.css", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./js/c/BrokerSeed-FBCJJJZM.js", "./js/c/Changelog-42LXIBID.js", "./js/c/Map-IQV6B2YK.js", "./js/c/boot-IHKS3HDK.js", "./js/c/chunk-3CMI53YV.js", "./js/c/chunk-AQK33HZ2.js", "./js/c/chunk-CP4PQXQL.js", "./js/c/chunk-WGSFSCDS.js", "./js/c/gifenc-7LOQE3CB.js", "./js/c/html2canvas-XK4SJWUG.js", "./js/main.js"];
 self.addEventListener('install', (e) => {
   // v7.90 새 버전 파일은 브라우저 캐시를 건너뛰고 꼭 새로 받음
   // v1.0.1 이름에 지문(-ABCD1234)이 붙은 조각은 내용이 같으면 이름도 같음 → 예전 상자에 있으면 다시 받지 않고 옮겨 담음 (업데이트가 빨라짐)
@@ -15,8 +15,10 @@ self.addEventListener('install', (e) => {
     await self.skipWaiting();
   })());
 });
+// v1.6.72 그림 아이콘 · 바탕(skin/…)은 따로 상자에 오래 둠 — 앱 새 버전이 와도 다시 받지 않음 (그림을 다시 만들면 Looks.tsx LOOK_V와 이 이름을 같이 올림)
+const SKIN = 'ddk-skin-v1';
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== SKIN).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // ---- 폰 공유 받기 (음성 녹음 → 텍스트 파일 공유 → 정산유틸) ----
 // 공유받은 텍스트 파일 글자 방식 알아내기: 삼성 음성 녹음은 UTF-8이 아닌 옛 한글 방식(CP949/EUC-KR)이나 UTF-16으로 저장하기도 함
@@ -59,6 +61,10 @@ self.addEventListener('fetch', (e) => {
   if (url.origin !== location.origin) return;
   const rel = url.pathname.slice(scopePath().length) || '/';
   const isNav = e.request.mode === 'navigate';
+  if (!isNav && rel.startsWith('/skin/')) { // v1.6.72 고른 그림만 처음 한 번 받고 그 뒤로는 상자에서 (인터넷이 없어도 보임)
+    e.respondWith(caches.open(SKIN).then((c) => c.match(e.request).then((hit) => hit || fetch(e.request).then((res) => { if (res && res.ok) c.put(e.request, res.clone()); return res; }))));
+    return;
+  }
   // v1.6.28 앱 화면으로 가는 이동(폴더 주소 · index.html)만 앱 파일로 답함.
   //  예전: 모든 화면 이동을 index.html로 답해서, 정산유틸을 쓰는 폰에서 사진 보기 링크(photos.html?v=…)를 열면 사진 대신 정산유틸이 떴음
   const appNav = isNav && (rel === '/' || rel === '/index.html');
